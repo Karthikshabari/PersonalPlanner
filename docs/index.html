@@ -264,7 +264,8 @@ em.serif,.display em{font-family:var(--serif);font-style:italic;font-weight:400;
 .tab-number{font:600 12px var(--mono);color:#6c6272;padding-top:5px}
 .tab-title{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em}
 .tab-text{display:block;font-size:13px;margin-top:2px;color:#6b656d}
-.showcase-panel{min-width:0}
+.showcase-panel{min-width:0;position:relative;align-self:start}
+.slide figure{margin:0}
 .slide{display:none;margin:0}
 .slide.active{display:block;animation:slideIn .45s cubic-bezier(.2,.7,.2,1)}
 @keyframes slideIn{from{opacity:0;transform:translateY(10px) scale(.992)}}
@@ -278,11 +279,15 @@ em.serif,.display em{font-family:var(--serif);font-style:italic;font-weight:400;
 .shot .zoom-hint svg{width:13px;height:13px}
 .badge{display:inline-block;margin:0 0 12px;font:600 11.5px var(--mono);letter-spacing:.07em;color:#5f4f80;background:#e8e1d9;border:1px solid #d9cec3;padding:6px 12px;border-radius:999px}
 .badge.film{color:#8a4a22;background:#ffe9db;border-color:#f3cdb3}
-.window-footer{display:flex;justify-content:space-between;gap:20px;align-items:flex-end;margin-top:24px}
+.window-footer{margin-top:24px}
+@media(min-width:1000px){
+  .js .window-footer{padding-right:182px}
+  .stage-arrows{position:absolute;right:0;bottom:0}
+}
 .window-footer h3{font-size:25px;font-weight:720;letter-spacing:-.03em;margin:0 0 5px;line-height:1.2}
 .window-footer p{font-size:15px;color:#5f5b66;margin:0;max-width:500px}
 .window-footer p.hand-note{font-size:23px;color:#5d45a3;margin-top:12px;max-width:560px}
-.stage-arrows{display:flex;gap:8px;align-items:center;flex:none}
+.stage-arrows{margin-top:16px;display:flex;gap:8px;align-items:center;flex:none}
 .counter{font:600 13px var(--mono);color:#6b656d;margin-right:6px;font-variant-numeric:tabular-nums}
 .round-arrow{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid #cfc7bd;background:transparent;color:#2a2734;transition:background .2s,transform .2s}
 .round-arrow:hover{background:#e8e0d7;transform:scale(1.06)}.round-arrow svg{width:18px;height:18px}
@@ -437,7 +442,10 @@ input[type=range].pl{--c:#8066cb}input[type=range].tr{--c:#1f8a7a}
 .dl-meta a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff44}.dl-meta a:hover{color:#fff}
 .install{max-width:880px;margin:46px auto 0;background:#1d1a26;border:1px solid #3d3748;border-radius:24px;padding:30px;text-align:left}
 .install h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;font-weight:740}
+.install-sub a{text-decoration:underline;text-underline-offset:3px}
 .install-sub{color:#b9b4c6;font-size:15px;margin:8px 0 0;max-width:720px}
+.ipanel{scroll-margin-top:75px}
+.ipanel h4{margin:0 0 12px;font-size:17px}
 .itabs{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0 22px}
 .itabs button{border:1px solid #433e50;background:transparent;color:#cfcad9;border-radius:99px;padding:10px 18px;font-size:14.5px;font-weight:650;min-height:44px;transition:all .2s}
 .itabs button:hover{background:#ffffff10}.itabs button[aria-selected="true"]{background:var(--mint);border-color:var(--mint);color:#102127}
@@ -523,16 +531,13 @@ html:not(.js) .nav-inner{height:auto;min-height:var(--nav-h);flex-wrap:wrap;padd
 html:not(.js) #copyLink{display:none}
 html:not(.js) .ipanel[hidden]{display:block!important}
 html:not(.js) .ipanel{margin-top:24px}
-html:not(.js) .ipanel::before{display:block;font-weight:700;margin-bottom:12px}
-html:not(.js) #ipanel-windows::before{content:"Windows"}
-html:not(.js) #ipanel-macos::before{content:"macOS"}
-html:not(.js) #ipanel-linux::before{content:"Linux"}
-html:not(.js) #ipanel-android::before{content:"Android"}
 html:not(.js) .film-bar,html:not(.js) .chapters,
 html:not(.js) .itabs,html:not(.js) #tabs,html:not(.js) .stage-arrows,
 html:not(.js) #lab,html:not(.js) .xp-card,html:not(.js) .share{display:none}
-html:not(.js) .slide{display:block;margin-bottom:24px}
+html:not(.js) .showcase{display:block}
+html:not(.js) .slide{display:block;margin-bottom:32px}
 html:not(.js) .shot{cursor:default}
+html:not(.js) .zoom-instruction,html:not(.js) .zoom-hint{display:none}
 /* ---------- responsive ---------- */
 @media(max-width:1100px){.dl-grid{grid-template-columns:repeat(2,1fr)}.qr{grid-column:1/-1;flex-direction:row;justify-content:center;gap:18px;text-align:left}.qr svg{max-width:110px}.qr p{max-width:240px}}
 @media(max-width:1020px){
@@ -562,7 +567,7 @@ html:not(.js) .nav-links{display:flex!important;position:static!important;flex-d
 .tabs{flex-direction:row;overflow-x:auto;gap:7px;padding-bottom:12px;margin-bottom:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tab{flex:0 0 auto;width:auto;white-space:nowrap;padding:11px 16px;min-height:44px;border-color:#ddd2c7}
 .tab-text,.tab-number{display:none}.tab-title{font-size:15px}
-.window-footer{flex-direction:column;align-items:flex-start;gap:16px}.window-footer h3{font-size:22px}
+.window-footer h3{font-size:22px}
 .interlude{padding:68px 0}.compare{box-shadow:9px 9px 0 #14102575;padding:20px}
 .row{grid-template-columns:64px 1fr 56px}
 .feature-stripe{padding:68px 0}
@@ -749,7 +754,7 @@ html:not(.js) .film-clarity{display:none}
       <h1 id="hero-title" class="display">
         <span class="hero-eyebrow eyebrow"><span class="dot"></span>Personal Planner · Free offline daily planner</span>
         Make a plan. <em>Keep the <span class="squig">lesson.<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8 C 36 3, 66 11, 104 7 S 160 4, 197 8"/></svg></span></em></h1>
-      <p class="hero-sub">Block out your day, start a timer for each task and compare planned vs actual time. Personal Planner works offline, so you can plan tomorrow without signing in.</p>
+      <p class="hero-sub">Personal Planner is a free, open-source time blocking app with a built-in task timer. Compare planned vs actual time and use what you learn to plan tomorrow. Works offline without an account.</p>
       <div class="hero-buttons">
         <a class="button light" id="ctaPrimary" href="#download">Download Personal Planner <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
         <a class="button outline" href="#how-it-works">See how it works ↓</a>
@@ -804,7 +809,7 @@ html:not(.js) .film-clarity{display:none}
 <!-- ================= GALLERY ================= -->
 <section class="light-section section-pad" id="how-it-works" aria-labelledby="story-heading">
   <div class="container">
-    <div class="story-heading reveal"><div><div class="eyebrow section-count">How Personal Planner works</div><h2 class="section-title display" id="story-heading">Time blocking for<br><em>real days.</em></h2></div><p class="section-sub">Personal Planner is a free, open-source daily planner and time tracker for Windows, macOS, Linux and Android. Arrange tasks on a timeline, move blocks as plans change and review how long each task took. Tap any screenshot to enlarge it.</p></div>
+    <div class="story-heading reveal"><div><div class="eyebrow section-count">How Personal Planner works</div><h2 class="section-title display" id="story-heading">Time blocking for<br><em>real days.</em></h2></div><p class="section-sub">Give each task a start time and a place on your timeline. When plans change, move a block or pause the timer. At the end of the day, see which tasks took longer than expected. <span class="zoom-instruction">Tap any screenshot to enlarge it.</span></p></div>
     <div class="showcase reveal">
       <div class="tabs" role="tablist" aria-label="Personal Planner features" id="tabs">
         <button type="button" class="tab" role="tab" id="tab-0" aria-controls="slide-0" aria-selected="true"><span class="tab-number">01</span><span><span class="tab-title">Plan visually</span><span class="tab-text">Time-block your day on an hour-by-hour timeline</span></span></button>
@@ -814,22 +819,57 @@ html:not(.js) .film-clarity{display:none}
         <button type="button" class="tab" role="tab" id="tab-4" aria-controls="slide-4" aria-selected="false" tabindex="-1"><span class="tab-number">05</span><span><span class="tab-title">Keep an inbox</span><span class="tab-text">Capture it, plan it later</span></span></button>
       </div>
       <div class="showcase-panel">
-        <figure class="slide active" id="slide-0" data-note="“Edit the video” and “Then create github pages” are on this very day. That's this film and this page. I planned my own launch in it." role="tabpanel" aria-labelledby="tab-0" data-title="See where your day can go." data-desc="Give tasks actual room on a timeline. Move blocks when plans change, instead of squeezing another item into a list.">
-          <span class="badge">DAY VIEW · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Day view: tasks as blocks on an hour-by-hour timeline"><img src="assets/day.webp" width="1740" height="943" alt="Personal Planner Day view with tasks as time blocks on an hour-by-hour timeline" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
-        </figure>
-        <figure class="slide" id="slide-1" data-note="I built the timer because of my own bad estimates. Press start, get on with it, read the truth later." role="tabpanel" aria-labelledby="tab-1" data-title="Record the time, not just the checkbox." data-desc="Use task timers while you work. The planned and tracked minutes stay together so you can see the difference.">
-          <span class="badge film">RUNNING TIMER · FROM THE FILM</span><div class="window"><button type="button" class="shot" data-zoom data-cap="A running task timer, from the launch film"><img src="assets/timer-frame.webp" width="1280" height="720" alt="A running task timer with Pause and Stop buttons, from the Personal Planner film" loading="lazy" decoding="async" style="--ar:16/9"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
-        </figure>
-        <figure class="slide" id="slide-2" data-note="A Monday: 8 of 9 done. The gym was the one I skipped, “too tired after the long day.” I want to be able to find sentences like that again." role="tabpanel" aria-labelledby="tab-2" data-title="A place to be honest about the day." data-desc="See what got done, what moved, and how the day felt. Add your own words alongside the real record.">
-          <span class="badge">DAILY REVIEW · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Daily review: outcome summary and a written reflection"><img src="assets/daily.webp" width="1740" height="943" alt="Daily Review screen with a task outcome summary and a written reflection" loading="lazy" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
-        </figure>
-        <figure class="slide" id="slide-3" data-note="That's me learning C basics. Day 5 of 8 and 20 minutes behind. The app won't let me pretend otherwise, which is the point." role="tabpanel" aria-labelledby="tab-3" data-title="Treat routines like small experiments." data-desc="Try something for a set period, track its sessions and look at whether it worked for you.">
-          <span class="badge">EXPERIMENTS · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Experiments: a routine with its progress and check-ins" id="expShot"><img src="assets/experiments.webp" width="1713" height="986" alt="Experiments screen showing a routine, its pace and check-ins over time" loading="lazy" decoding="async" style="--ar:1713/986"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
-        </figure>
-        <figure class="slide" id="slide-4" data-note="My actual inbox. “Write the lessons-learned post after launch” is on it, due Nov 20." role="tabpanel" aria-labelledby="tab-4" data-title="Keep the ideas that aren’t ready yet." data-desc="Capture something now. Give it a place in the calendar later, or consciously let it go.">
-          <span class="badge">INBOX · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Inbox: captured ideas, leftovers and what's coming up"><img src="assets/inbox.webp" width="1740" height="943" alt="Inbox screen with captured ideas, left-over items and upcoming sessions" loading="lazy" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
-        </figure>
-        <div class="window-footer" aria-live="polite"><div><h3 id="galleryTitle">See where your day can go.</h3><p id="galleryDescription">Give tasks actual room on a timeline. Move blocks when plans change, instead of squeezing another item into a list.</p><p class="hand-note" id="galleryNote">“Edit the video” and “Then create github pages” are on this very day. That's this film and this page. I planned my own launch in it.</p></div><div class="stage-arrows"><span class="counter" id="counter">1 / 5</span><button type="button" class="round-arrow" id="prevSlide" aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" class="round-arrow" id="nextSlide" aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+        <div class="slide active" id="slide-0" role="tabpanel" aria-labelledby="tab-0">
+          <figure>
+            <span class="badge">DAY VIEW · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Day view: tasks as blocks on an hour-by-hour timeline"><img src="assets/day.webp" width="1740" height="943" alt="Personal Planner Day view with tasks as time blocks on an hour-by-hour timeline" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
+            <figcaption class="window-footer">
+              <h3>Plan your day with time blocks</h3>
+              <p>Set aside 90 minutes for a meeting or half an hour for a walk. Drag or resize blocks in the day or week view when plans change.</p>
+              <p class="hand-note">“Edit the video” and “Then create GitHub Pages” are on this very day. That's this film and this page. I planned my own launch in it.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="slide" id="slide-1" role="tabpanel" aria-labelledby="tab-1">
+          <figure>
+            <span class="badge film">RUNNING TIMER · FROM THE FILM</span><div class="window"><button type="button" class="shot" data-zoom data-cap="A running task timer, from the launch film"><img src="assets/timer-frame.webp" width="1280" height="720" alt="A running task timer with Pause and Stop buttons, from the Personal Planner film" loading="lazy" decoding="async" style="--ar:16/9"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
+            <figcaption class="window-footer">
+              <h3>Track time with a task timer</h3>
+              <p>Start a timer when you begin a task. Pause for interruptions and stop when you finish. Your estimate and tracked time appear side by side.</p>
+              <p class="hand-note">I built the timer because of my own bad estimates. Press start, get on with it, read the truth later.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="slide" id="slide-2" role="tabpanel" aria-labelledby="tab-2">
+          <figure>
+            <span class="badge">DAILY REVIEW · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Daily review: outcome summary and a written reflection"><img src="assets/daily.webp" width="1740" height="943" alt="Daily Review screen with a task outcome summary and a written reflection" loading="lazy" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
+            <figcaption class="window-footer">
+              <h3>Review your day while it’s fresh</h3>
+              <p>See what you finished and what you moved. Add a short note about why a task took longer or why you skipped it.</p>
+              <p class="hand-note">A Monday: 8 of 9 done. The gym was the one I skipped, “too tired after the long day.” I want to be able to find sentences like that again.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="slide" id="slide-3" role="tabpanel" aria-labelledby="tab-3">
+          <figure>
+            <span class="badge">EXPERIMENTS · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Experiments: a routine with its progress and check-ins" id="expShot"><img src="assets/experiments.webp" width="1713" height="986" alt="Experiments screen showing a routine, its pace and check-ins over time" loading="lazy" decoding="async" style="--ar:1713/986"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
+            <figcaption class="window-footer">
+              <h3>Test a habit for a few days</h3>
+              <p>Set a goal, like an hour of coding each weekday. Time tracked on tagged tasks counts toward your goal, so you only log it once.</p>
+              <p class="hand-note">That's me learning C basics. Day 5 of 8 and 20 minutes behind. The app won't let me pretend otherwise, which is the point.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="slide" id="slide-4" role="tabpanel" aria-labelledby="tab-4">
+          <figure>
+            <span class="badge">INBOX · REAL APP</span><div class="window"><button type="button" class="shot" data-zoom data-cap="Inbox: captured ideas, leftovers and what's coming up"><img src="assets/inbox.webp" width="1740" height="943" alt="Inbox screen with captured ideas, left-over items and upcoming sessions" loading="lazy" decoding="async"><span class="zoom-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Enlarge</span></button></div>
+            <figcaption class="window-footer">
+              <h3>Save ideas in your inbox</h3>
+              <p>Capture a task without picking a time for it. When you plan your next day, choose what deserves a spot on the calendar.</p>
+              <p class="hand-note">My actual inbox. “Write the lessons-learned post after launch” is on it, due Nov 20.</p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="stage-arrows"><span class="counter" id="counter" aria-live="polite">1 / 5</span><button type="button" class="round-arrow" id="prevSlide" aria-label="Previous feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" class="round-arrow" id="nextSlide" aria-label="Next feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
       </div>
     </div>
     <dl id="software" class="planner-facts" aria-label="Personal Planner at a glance">
@@ -911,19 +951,19 @@ html:not(.js) .film-clarity{display:none}
 <!-- ================= DOWNLOAD ================= -->
 <section class="download" id="download" aria-labelledby="dl-title">
   <div class="container">
-    <div class="download-head reveal"><img class="dl-icon" src="assets/icon-192.webp" width="192" height="192" alt="" decoding="async"><div class="eyebrow" style="color:var(--mint)">Free · No subscription</div><h2 id="dl-title" class="display">Download<br><em>Personal Planner</em></h2><p>Choose your desktop app or the Android APK. Each version runs on your device and works without an account.</p>
+    <div class="download-head reveal"><img class="dl-icon" src="assets/icon-192.webp" width="192" height="192" alt="" decoding="async"><div class="eyebrow" style="color:var(--mint)">Free · No subscription</div><h2 id="dl-title" class="display">Download<br><em>Personal Planner</em></h2><p>Download the offline daily planner and time tracker for Windows, macOS, Linux or Android. Your plans stay on your device unless you enable sync.</p>
       <p class="hand-note dark dl-hand">If something breaks, <a href="https://github.com/Karthikshabari/PersonalPlanner/issues" target="_blank" rel="noopener noreferrer" data-track="issues">tell me here</a>. I'd rather know.</p></div>
     <div class="dl-grid reveal" id="dlGrid">
-      <article class="os" data-os="windows"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><h3>Windows</h3><span class="file">.zip · 64-bit</span><p class="tip">Plan your day offline on Windows. Extract the full ZIP and run <code>personal_planner.exe</code>.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Windows" data-dl>Download ↗</a><a class="steps-link" href="#install" data-i="windows">Step-by-step install ↓</a></article>
-      <article class="os" data-os="macos"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><h3>macOS</h3><span class="file">.zip · app bundle</span><p class="tip">Track time on your Mac. Unzip the app and drag it to Applications. First launch needs an extra step.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for macOS" data-dl>Download ↗</a><a class="steps-link" href="#install" data-i="macos">Step-by-step install ↓</a></article>
-      <article class="os" data-os="linux"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg><h3>Linux</h3><span class="file">.tar.gz · x86-64</span><p class="tip">Get reminders and timer notifications on your Linux desktop. Extract the archive and run the app.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Linux" data-dl>Download ↗</a><a class="steps-link" href="#install" data-i="linux">Step-by-step install ↓</a></article>
-      <article class="os" data-os="android"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Android</h3><span class="file">.apk · direct install</span><p class="tip">Plan offline on your phone or tablet. Install the Android APK from GitHub. It isn’t on Google Play.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Android" data-dl>Download ↗</a><a class="steps-link" href="#install" data-i="android">Step-by-step install ↓</a></article>
+      <article class="os" data-os="windows"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg><h3>Windows</h3><span class="file">.zip · 64-bit</span><p class="tip">Plan your day offline on Windows. Extract the full ZIP and run <code>personal_planner.exe</code>.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Windows" data-dl>Download ↗</a><a class="steps-link" href="#ipanel-windows" data-i="windows">Windows installation guide ↓</a></article>
+      <article class="os" data-os="macos"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg><h3>macOS</h3><span class="file">.zip · app bundle</span><p class="tip">Track time on your Mac. Unzip the app and drag it to Applications. First launch needs an extra step.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for macOS" data-dl>Download ↗</a><a class="steps-link" href="#ipanel-macos" data-i="macos">macOS installation guide ↓</a></article>
+      <article class="os" data-os="linux"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg><h3>Linux</h3><span class="file">.tar.gz · x86-64</span><p class="tip">Get reminders and timer notifications on your Linux desktop. Extract the archive and run the app.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Linux" data-dl>Download ↗</a><a class="steps-link" href="#ipanel-linux" data-i="linux">Linux installation guide ↓</a></article>
+      <article class="os" data-os="android"><span class="reco-tag">Recommended for you</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><h3>Android</h3><span class="file">.apk · direct install</span><p class="tip">Plan offline on your phone or tablet. Install the Android APK from GitHub. It isn’t on Google Play.</p><a class="button outline" href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer" aria-label="Download Personal Planner for Android" data-dl>Download ↗</a><a class="steps-link" href="#ipanel-android" data-i="android">Android installation guide ↓</a></article>
       <aside class="qr" aria-label="QR code for the latest release"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="QR code linking to the latest release"><path  stroke="#1a171e" d="M0 0.5h7m2 0h1m1 0h5m3 0h2m1 0h2m1 0h2m1 0h1m1 0h7m-37 1h1m5 0h1m1 0h1m1 0h3m4 0h1m2 0h1m2 0h3m2 0h1m1 0h1m5 0h1m-37 1h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h3m2 0h1m3 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m1 0h1m2 0h1m3 0h2m3 0h2m1 0h3m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m1 0h3m1 0h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-37 1h1m5 0h1m2 0h1m2 0h1m1 0h4m2 0h1m3 0h3m3 0h1m5 0h1m-37 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-29 1h2m2 0h1m2 0h1m1 0h2m3 0h1m1 0h1m1 0h3m-29 1h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m2 0h1m1 0h1m1 0h4m1 0h3m2 0h3m-35 1h1m6 0h1m2 0h1m4 0h1m1 0h1m2 0h1m2 0h4m3 0h2m1 0h2m-36 1h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h2m1 0h2m4 0h7m1 0h1m2 0h2m-37 1h1m1 0h2m3 0h2m2 0h2m5 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1m-37 1h5m1 0h6m1 0h1m1 0h2m3 0h1m2 0h2m2 0h2m1 0h2m1 0h1m2 0h1m-36 1h4m4 0h3m2 0h3m1 0h6m1 0h1m1 0h1m3 0h1m1 0h1m-34 1h1m2 0h4m2 0h1m5 0h2m1 0h1m3 0h1m1 0h1m1 0h2m1 0h5m1 0h2m-36 1h1m2 0h1m3 0h1m7 0h1m2 0h4m3 0h6m1 0h2m1 0h1m-37 1h1m1 0h1m1 0h4m1 0h4m1 0h2m2 0h1m1 0h3m1 0h4m1 0h4m1 0h2m-36 1h2m2 0h2m1 0h2m1 0h1m2 0h2m1 0h1m7 0h2m1 0h2m2 0h1m1 0h3m-36 1h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m3 0h2m1 0h1m2 0h4m1 0h1m1 0h1m3 0h1m2 0h1m-36 1h1m5 0h1m1 0h2m2 0h1m1 0h2m5 0h1m3 0h2m1 0h5m2 0h1m-35 1h1m3 0h5m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m2 0h1m1 0h1m1 0h2m1 0h3m-35 1h3m1 0h2m3 0h2m3 0h2m1 0h1m1 0h1m2 0h2m2 0h2m1 0h1m2 0h1m1 0h1m-35 1h5m1 0h1m1 0h1m5 0h2m1 0h1m2 0h2m2 0h1m2 0h3m1 0h3m1 0h2m-37 1h2m3 0h1m1 0h1m7 0h4m3 0h3m1 0h1m1 0h1m1 0h4m2 0h1m-37 1h2m1 0h1m1 0h2m1 0h1m4 0h2m2 0h1m1 0h5m3 0h1m2 0h2m3 0h2m-37 1h1m1 0h1m4 0h2m1 0h2m2 0h1m3 0h1m1 0h4m1 0h4m4 0h2m-35 1h1m2 0h8m1 0h8m1 0h1m3 0h6m1 0h5m-37 1h1m4 0h1m3 0h1m3 0h2m1 0h1m1 0h2m2 0h3m3 0h1m1 0h1m1 0h5m-37 1h1m1 0h1m1 0h1m1 0h3m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m3 0h9m1 0h1m-29 1h2m1 0h1m3 0h2m2 0h3m1 0h1m3 0h2m3 0h1m2 0h2m-37 1h7m4 0h1m2 0h2m1 0h4m2 0h1m1 0h1m2 0h1m1 0h1m1 0h1m3 0h1m-37 1h1m5 0h1m4 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m2 0h2m3 0h1m3 0h1m-37 1h1m1 0h3m1 0h1m2 0h2m1 0h2m4 0h1m1 0h3m2 0h8m1 0h2m-36 1h1m1 0h3m1 0h1m2 0h4m7 0h1m1 0h2m1 0h2m1 0h3m2 0h2m1 0h1m-37 1h1m1 0h3m1 0h1m6 0h2m2 0h2m1 0h2m3 0h1m1 0h2m6 0h2m-37 1h1m5 0h1m2 0h2m2 0h1m1 0h2m5 0h1m3 0h1m1 0h3m1 0h2m2 0h1m-37 1h7m1 0h1m2 0h3m2 0h1m2 0h2m2 0h2m3 0h1m1 0h2m4 0h1"/></svg><p>On a computer? Scan to open the latest release on your phone.</p></aside>
     </div>
     <p class="dl-meta" id="dlMeta">Free · No subscription · Latest release on <a href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/Karthikshabari/PersonalPlanner#download-and-install" target="_blank" rel="noopener noreferrer">Full install guide</a></p>
     <section class="install reveal" id="install" aria-labelledby="install-title">
       <h3 id="install-title">How to install Personal Planner</h3>
-      <p class="install-sub">The Windows and macOS builds aren't code-signed yet, so those systems will ask you to confirm. Unsigned only means the system can't see who published the file. The source is public, so you can read exactly what you're installing.</p>
+      <p class="install-sub">The Windows and macOS apps are unsigned, so your system may warn you about an unknown publisher. Download the archives from the <a href="https://github.com/Karthikshabari/PersonalPlanner/releases/latest">official GitHub release</a>.</p>
       <div class="itabs" role="tablist" aria-label="Choose your system" id="itabs">
         <button type="button" role="tab" id="itab-windows" aria-controls="ipanel-windows" aria-selected="true" data-i="windows">Windows</button>
         <button type="button" role="tab" id="itab-macos" aria-controls="ipanel-macos" aria-selected="false" tabindex="-1" data-i="macos">macOS</button>
@@ -931,6 +971,7 @@ html:not(.js) .film-clarity{display:none}
         <button type="button" role="tab" id="itab-android" aria-controls="ipanel-android" aria-selected="false" tabindex="-1" data-i="android">Android</button>
       </div>
       <div class="ipanel" id="ipanel-windows" role="tabpanel" aria-labelledby="itab-windows">
+        <h4>Windows · Run the desktop app from the ZIP</h4>
         <ol class="steps">
           <li><b>Download the .zip</b> from the Windows card above.</li>
           <li><b>Extract the whole zip</b> (right-click, then Extract All). Keep <code>personal_planner.exe</code>, the <code>.dll</code> files and the <code>data</code> folder together.</li>
@@ -940,6 +981,7 @@ html:not(.js) .film-clarity{display:none}
         <details class="verify" hidden><summary>Check the download (optional)</summary><div class="vbody"><p>This release includes a <code>SHA256SUMS.txt</code>. In PowerShell, in the folder you downloaded to:</p><div class="cmd"><code tabindex="0" data-cmd="Get-FileHash .\*windows*.zip -Algorithm SHA256">Get-FileHash .\*windows*.zip -Algorithm SHA256</code><button type="button" class="cp" data-copy>Copy</button></div><p>The long value it prints should match the Windows line in <code>SHA256SUMS.txt</code>.</p></div></details>
       </div>
       <div class="ipanel" id="ipanel-macos" role="tabpanel" aria-labelledby="itab-macos" hidden>
+        <h4>macOS · Install the app on your Mac</h4>
         <ol class="steps">
           <li><b>Download the .zip</b> from the macOS card above and double-click it to unzip.</li>
           <li><b>Move <code>Personal Planner.app</code> to your Applications folder.</b></li>
@@ -951,6 +993,7 @@ html:not(.js) .film-clarity{display:none}
         <details class="verify" hidden><summary>Check the download (optional)</summary><div class="vbody"><div class="cmd"><code tabindex="0" data-cmd="shasum -a 256 *macos*.zip">shasum -a 256 *macos*.zip</code><button type="button" class="cp" data-copy>Copy</button></div><p>Compare it with the macOS line in <code>SHA256SUMS.txt</code> from the same release.</p></div></details>
       </div>
       <div class="ipanel" id="ipanel-linux" role="tabpanel" aria-labelledby="itab-linux" hidden>
+        <h4>Linux · Extract the x86-64 archive</h4>
         <ol class="steps">
           <li><b>Download the .tar.gz</b> from the Linux card above.</li>
           <li><b>Extract it:</b>
@@ -961,6 +1004,7 @@ html:not(.js) .film-clarity{display:none}
         <details class="verify" hidden><summary>Check the download (optional)</summary><div class="vbody"><p>With <code>SHA256SUMS.txt</code> in the same folder:</p><div class="cmd"><code tabindex="0" data-cmd="sha256sum -c SHA256SUMS.txt --ignore-missing">sha256sum -c SHA256SUMS.txt --ignore-missing</code><button type="button" class="cp" data-copy>Copy</button></div><p>It should print OK next to the file you downloaded.</p></div></details>
       </div>
       <div class="ipanel" id="ipanel-android" role="tabpanel" aria-labelledby="itab-android" hidden>
+        <h4>Android · Install the APK from GitHub</h4>
         <ol class="steps">
           <li><b>Download the .apk on your phone,</b> or copy it over from a computer. You can scan the QR code above to open the release page.</li>
           <li><b>Open the file.</b> Your phone may ask you to allow installs from your browser or file manager. That's normal for an app that isn't on Google Play.</li>
@@ -1155,10 +1199,12 @@ function seekTo(clientX){var r=seek.getBoundingClientRect(),f=Math.min(1,Math.ma
 seek.addEventListener('click',function(e){seekTo(e.clientX)});
 seek.addEventListener('mousemove',function(e){var r=seek.getBoundingClientRect(),f=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),t=f*duration(),idx=0;CH.forEach(function(c,i){if(t>=c[0])idx=i});seekTip.textContent=fmt(t)+' · '+CH[idx][1];seekTip.style.left=(e.clientX-r.left)+'px'});
 seek.addEventListener('keydown',function(e){var d=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')d=5;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-5;else if(e.key==='Home'){film.currentTime=0;paint();e.preventDefault();return}else if(e.key==='End'){film.currentTime=duration()-.1;paint();e.preventDefault();return}if(d){film.currentTime=Math.min(duration(),Math.max(0,film.currentTime+d));e.preventDefault();paint()}});
-function autoplay(){
+function limitedConnection(){
   var connection=navigator.connection;
-  var limited=connection&&(connection.saveData||/^(slow-2g|2g|3g)$/.test(connection.effectiveType));
-  if(manual||reduced||limited||!visible||document.hidden)return;
+  return connection&&(connection.saveData||/^(slow-2g|2g|3g)$/.test(connection.effectiveType));
+}
+function autoplay(){
+  if(manual||reduced||limitedConnection()||!visible||document.hidden)return;
   if(window.matchMedia('(max-width: 860px), (pointer: coarse)').matches)return;
   playFilm();
 }
@@ -1249,7 +1295,8 @@ function select(i,focus){
   cur=(i+slides.length)%slides.length;
   tabs.forEach(function(b,k){var on=k===cur;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
   slides.forEach(function(s,k){s.classList.toggle('active',k===cur)});
-  var s=slides[cur];$('#galleryTitle').textContent=s.dataset.title;$('#galleryDescription').textContent=s.dataset.desc;$('#galleryNote').textContent=s.dataset.note||'';$('#counter').textContent=(cur+1)+' / '+slides.length;
+  var s=slides[cur];
+  $('#counter').textContent=(cur+1)+' / '+slides.length;
   var im=$('img',s);if(im&&im.loading==='lazy')im.loading='eager';
   if(focus)tabs[cur].focus();
   var tab=tabs[cur];if(tab.scrollIntoView&&window.innerWidth<=760){var c=tab.parentElement;c.scrollTo({left:tab.offsetLeft-16,behavior:reduced?'auto':'smooth'})}
@@ -1258,8 +1305,16 @@ tabs.forEach(function(b,i){b.addEventListener('click',function(){select(i)});b.a
 $('#prevSlide').addEventListener('click',function(){select(cur-1)});$('#nextSlide').addEventListener('click',function(){select(cur+1)});
 (function(){var sx=null,box=$('.showcase-panel');box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});box.addEventListener('touchend',function(e){if(sx==null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)select(cur+(dx<0?1:-1));sx=null},{passive:true})})();
 
-/* preload the other gallery images once the page is idle, so tab switches never flash blank */
-window.addEventListener('load',function(){var go=function(){$$('.slide img[loading=lazy]').forEach(function(i){i.loading='eager'})};(window.requestIdleCallback||function(f){setTimeout(f,1200)})(go)});
+/* Keep offscreen screenshots lazy on metered and slow connections. */
+
+window.addEventListener('load',function(){
+  if(limitedConnection())return;
+  function preloadSlides(){
+    $$('.slide img[loading=lazy]').forEach(function(i){i.loading='eager'});
+  }
+  if(window.requestIdleCallback)window.requestIdleCallback(preloadSlides);
+  else setTimeout(preloadSlides,1200);
+});
 
 /* ---------- lightbox ---------- */
 var lb=$('#lb'),lbImg=$('#lbImg'),lbCap=$('#lbCap'),zoomEls=$$('[data-zoom]'),zi=0;
@@ -1412,9 +1467,33 @@ function fillCmds(){
   });
 }
 var itabs=$$('#itabs [role=tab]'),ipanels=$$('.ipanel');
-function pickInstall(os,focus,user){itabs.forEach(function(b){var on=b.dataset.i===os;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});ipanels.forEach(function(p){p.hidden=p.id!=='ipanel-'+os});if(user)track('install_steps',{planner_os:os})}
-itabs.forEach(function(b,i){b.addEventListener('click',function(){pickInstall(b.dataset.i,false,true)});b.addEventListener('keydown',function(e){var k=e.key,n=itabs.length,j=-1;if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+n)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;if(j>-1){e.preventDefault();pickInstall(itabs[j].dataset.i,true,true)}})});
-pickInstall(OSNAME[osKey]?osKey:'windows');
+function pickInstall(os,focus,user){
+  itabs.forEach(function(b){
+    var on=b.dataset.i===os;
+    b.setAttribute('aria-selected',String(on));
+    b.tabIndex=on?0:-1;
+    if(on&&focus)b.focus();
+  });
+  ipanels.forEach(function(p){p.hidden=p.id!=='ipanel-'+os});
+  if(user)track('install_steps',{planner_os:os});
+}
+function selectInstall(os,focus){
+  pickInstall(os,focus,true);
+  if(linkedPlatform())history.replaceState(history.state,'','#ipanel-'+os);
+}
+itabs.forEach(function(b,i){b.addEventListener('click',function(){selectInstall(b.dataset.i,false)});b.addEventListener('keydown',function(e){var k=e.key,n=itabs.length,j=-1;if(k==='ArrowRight'||k==='ArrowDown')j=(i+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')j=(i-1+n)%n;else if(k==='Home')j=0;else if(k==='End')j=n-1;if(j>-1){e.preventDefault();selectInstall(itabs[j].dataset.i,true)}})});
+function linkedPlatform(){
+  var panel=ipanels.find(function(p){return '#'+p.id===location.hash});
+  return panel ? panel.id.slice('ipanel-'.length) : null;
+}
+pickInstall(linkedPlatform()||(OSNAME[osKey]?osKey:'windows'));
+window.addEventListener('hashchange',function(){
+  var os=linkedPlatform();
+  if(os&&$('#ipanel-'+os).hidden){
+    pickInstall(os);
+    $('#ipanel-'+os).scrollIntoView();
+  }
+});
 document.addEventListener('click',function(e){
   var copy=e.target.closest('[data-copy]');
   if(copy){var code=copy.parentNode.querySelector('code'),txt=code.textContent;txt=txt.replace(/&quot;/g,'"');
