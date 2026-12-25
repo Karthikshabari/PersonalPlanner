@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://karthikshabari.github.io/PersonalPlanner/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://karthikshabari.github.io/PersonalPlanner/assets/poster.jpg</video:thumbnail_loc>
+      <video:title>Personal Planner in 48 seconds</video:title>
+      <video:description>See how to time-block a day, run a task timer, review a week and use a real meeting to improve the next estimate.</video:description>
+      <video:content_loc>https://karthikshabari.github.io/PersonalPlanner/assets/film.mp4</video:content_loc>
+      <video:duration>48</video:duration>
+      <video:publication_date>2026-10-31T01:57:52+05:30</video:publication_date>
+    </video:video>
   </url>
 </urlset>
