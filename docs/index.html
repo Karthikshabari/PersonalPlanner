@@ -1020,8 +1020,8 @@ var REPO='Karthikshabari/PersonalPlanner',REL='https://github.com/'+REPO+'/relea
 var BASE_DOWNLOADS=parseInt($('#dlCount').textContent,10);
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Set the public GA4 web stream ID here. No Google tag loads before opt-in. */
-var GA_ID='';
+/* Load the Google Analytics tag only after the visitor opts in. */
+var GA_ID='G-VCG210G55N';
 var analyticsEnabled=false,seenEvents={};
 function gtag(){window.dataLayer.push(arguments)}
 function track(name,params){
